@@ -1,0 +1,15 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Nouvel Article{% endblock %}
+
+{% block body %}
+    <h1>Créer un nouvel article</h1>
+
+    {{ form_start(form, {'attr': {'novalidate': 'novalidate'}}) }}
+        {{ form_widget(form) }}
+        <button type="submit" class="btn btn-success mt-3">Créer</button>
+    {{ form_end(form) }}
+
+    <hr>
+    <a href="{{ path('app_articles_index') }}" class="btn btn-secondary">Retour à la liste</a>
+{% endblock %}

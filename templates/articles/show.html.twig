@@ -1,0 +1,32 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ article.nom }}{% endblock %}
+
+{% block body %}
+<h1>{{ article.nom }}</h1>
+
+<table class="table table-bordered">
+    <tbody>
+        <tr>
+            <th>ID</th>
+            <td>{{ article.id }}</td>
+        </tr>
+        <tr>
+            <th>Nom</th>
+            <td>{{ article.nom }}</td>
+        </tr>
+        <tr>
+            <th>Prix</th>
+            <td>{{ article.prix }}</td>
+        </tr>
+    </tbody>
+</table>
+
+<a href="{{ path('app_articles_edit', {'id': article.id}) }}" class="btn btn-warning">Modifier</a>
+<a href="{{ path('app_articles_index') }}" class="btn btn-secondary">Retour à la liste</a>
+
+<form method="post" action="{{ path('app_articles_delete', {'id': article.id}) }}" class="d-inline" onsubmit="return confirm('Êtes-vous sûr de vouloir supprimer cet article ?');">
+    <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ article.id) }}">
+    <button type="submit" class="btn btn-danger">Supprimer</button>
+</form>
+{% endblock %}
